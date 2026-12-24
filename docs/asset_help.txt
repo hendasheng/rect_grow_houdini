@@ -16,7 +16,7 @@ Rectangular fracture and hinge-based unfolding growth. Operator: rect_grow::1.0.
 
 == Controls ==
 
-Cells Along Longest Side controls fracture density; costs rise rapidly with divisions. Seed Relative X/Y/Z is a normalized bounding-box location. Start Frame and Total Growth Frames control the time-driven schedule. Piece Rotation Duration and Edge Reveal Frames control per-piece transitions. Unfold Angle controls the initial hinge rotation. Arrival Stagger adds stable timing variation. Growth Speed Curve is a nonnegative relative speed integrated and normalized over Total Growth Frames; all zero falls back to uniform speed.
+Cells Along Longest Side controls fracture density; costs rise rapidly with divisions. Seed Relative X/Y/Z is a normalized bounding-box location. Start Frame and Total Growth Frames control the time-driven schedule. Piece Rotation Duration and Edge Reveal Frames control per-piece transitions. Unfold Angle controls the initial hinge rotation. Arrival Stagger adds stable timing variation. Growth Speed Curve defaults to a flat 1-to-1 ramp (uniform speed). Reshape it to accelerate or decelerate; starting at zero intentionally slows onset. Its integral is normalized over Total Growth Frames, so multiplying the whole ramp by a positive constant does not change the schedule. An entirely zero curve falls back to uniform speed.
 
 == Attributes ==
 

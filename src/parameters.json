@@ -84,7 +84,7 @@
     {
       "node": "/obj/geo2/RECT_GROWTH/grow_animate",
       "parm": "mask_connected",
-      "value": 1,
+      "value": 0,
       "raw_value": "strlen(opinputpath(\"..\",1))>0",
       "is_at_default": false,
       "default": false
@@ -1157,6 +1157,6 @@
       "default": "id"
     }
   ],
-  "skipped_inside_locked_assets": 124,
+  "skipped_inside_locked_assets": 179,
   "note": "Nodes inside locked HDAs were not read; include_locked_assets=True reads them."
 }

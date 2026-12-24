@@ -38,7 +38,11 @@
           "num_components": 0,
           "is_hidden": false,
           "default_value": null,
-          "naming_scheme": "Base1"
+          "naming_scheme": "Base1",
+          "tags": {
+            "sidefx::layout_height": "small",
+            "sidefx::look": "blank"
+          }
         },
         {
           "name": "seedx",
@@ -92,7 +96,11 @@
           "num_components": 0,
           "is_hidden": false,
           "default_value": null,
-          "naming_scheme": "Base1"
+          "naming_scheme": "Base1",
+          "tags": {
+            "sidefx::layout_height": "small",
+            "sidefx::look": "blank"
+          }
         },
         {
           "name": "start",
@@ -131,7 +139,11 @@
           "num_components": 0,
           "is_hidden": false,
           "default_value": null,
-          "naming_scheme": "Base1"
+          "naming_scheme": "Base1",
+          "tags": {
+            "sidefx::layout_height": "small",
+            "sidefx::look": "blank"
+          }
         },
         {
           "name": "duration",
@@ -203,7 +215,10 @@
       "is_hidden": false,
       "default_value": 2,
       "naming_scheme": "Base1",
-      "help": "Relative nonnegative speed over time. Area is normalized to Total Growth Frames. Descending curve means fast then slow. Zero pauses; an entirely zero curve falls back to uniform speed."
+      "help": "Default 1 to 1 gives uniform speed. Shape this nonnegative curve to change timing: 1 to 0.2 slows down; 0.2 to 1 accelerates. Starting at zero creates a slow onset. Area is normalized to Total Growth Frames; scaling all values equally does not change total duration. Entirely zero falls back to uniform speed.",
+      "tags": {
+        "rampfloatdefault": "1pos ( 0 ) 1value ( 1 ) 1interp ( linear ) 2pos ( 1 ) 2value ( 1 ) 2interp ( linear )"
+      }
     }
   ]
 }

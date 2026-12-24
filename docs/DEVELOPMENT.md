@@ -38,3 +38,7 @@ src 是检查视图，不能直接修改后声称 HDA 已更新。当前完整 h
 - 部分 Merge、Boolean、Attribute Rename、Group Delete 节点可能有输入相关警告；不要未经判断删除几何来清警告。
 - 当前封装不包含机械臂，不把后续机械臂逻辑混入核心增长资产。
 - 示例包含 MOPs/Labs，核心 HDA 独立 Box 实例不依赖它们。
+
+## 速度曲线默认值
+
+默认值通过 Ramp 模板的 rampfloatdefault 标签保存，两点位置为 0、1，数值均为 1，插值为 Linear。仅修改某个实例的曲线不会更新新建节点的默认曲线。格式依据 [SideFX Ramp 默认值文档](https://www.sidefx.com/docs/hdk/_h_d_k__h_d_a_intro__dialog_script.html)。
