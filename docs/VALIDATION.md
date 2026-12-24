@@ -1,6 +1,6 @@
 # 初次 HDA 封装验证
 
-环境：Houdini 22.0.508，24 fps。类型 hendasheng::rect_grow::1.0，定义版本 1.0.0，文件 .hdalc。
+环境：Houdini 22.0.508，24 fps。类型 rect_grow::1.0，定义版本 1.0.0，文件 .hdalc。
 
 ## 已验证
 

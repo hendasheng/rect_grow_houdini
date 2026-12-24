@@ -1,5 +1,5 @@
 {
-  "asset_type": "hendasheng::rect_grow::1.0",
+  "asset_type": "rect_grow::1.0",
   "note": "Read-only snapshot; source input connections shown resolved against the authoring example. The HDA itself uses indirect inputs 0 and 1.",
   "network": {
     "path": "/obj/geo2/RECT_GROWTH",

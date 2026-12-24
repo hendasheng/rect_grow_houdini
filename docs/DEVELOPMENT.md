@@ -2,7 +2,7 @@
 
 ## 唯一维护入口
 
-维护 `otls/hendasheng.rect_grow.1.0.hdalc` 内的 `hendasheng::rect_grow::1.0` 定义。安装库后在示例中修改该类型，不再从旧生产场景随机挑选 subnet 副本覆盖主版本。
+维护 `otls/rect_grow.1.0.hdalc` 内的 `rect_grow::1.0` 定义。安装库后在示例中修改该类型，不再从旧生产场景随机挑选 subnet 副本覆盖主版本。
 
 Git 记录每次变化。示例 HIP 只负责展示用法和提供回归输入；保存 HIP 不等于保存 HDA 定义。修改内部网络后必须执行 **Save Node Type / Save Operator Type**（自动化工具对应 `update_hda`），确认定义写回仓库中的库文件。
 

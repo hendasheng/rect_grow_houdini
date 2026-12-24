@@ -1,6 +1,6 @@
 {
   "node_path": "/obj/geo2/RECT_GROWTH",
-  "type": "hendasheng::rect_grow::1.0",
+  "type": "rect_grow::1.0",
   "folder": null,
   "entry_count": 15,
   "truncated": false,

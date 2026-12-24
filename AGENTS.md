@@ -1,6 +1,6 @@
 # Rect Grow 维护约定
 
-- 正式资产为 otls/hendasheng.rect_grow.1.0.hdalc，类型 hendasheng::rect_grow::1.0。
+- 正式资产为 otls/rect_grow.1.0.hdalc，类型 rect_grow::1.0。
 - 先读 README.md、docs/DEVELOPMENT.md、docs/VALIDATION.md，再操作当前 Houdini 会话。
 - src 是生成的可读快照，编辑它不会改变 HDA。保存定义后刷新快照，和库一起提交。
 - examples 是使用 HDA 的场景；不在不同 HIP 中维护平行 subnet 主版本。

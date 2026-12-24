@@ -1,6 +1,6 @@
 = Rect Grow =
 
-Rectangular fracture and hinge-based unfolding growth. Operator: hendasheng::rect_grow::1.0. Library is Houdini Indie (.hdalc).
+Rectangular fracture and hinge-based unfolding growth. Operator: rect_grow::1.0. Library is Houdini Indie (.hdalc).
 
 == Inputs ==
 
@@ -28,4 +28,4 @@ Validated on Houdini 22.0.508. Core asset uses stock SOPs and VEX; MOPs and Side
 
 == Maintenance ==
 
-Canonical library: otls/hendasheng.rect_grow.1.0.hdalc. Read-only network/parameter/VEX snapshots under src/ document the definition. The installed hotl tool refused to expand the limited-commercial library fully, so these snapshots are not a lossless rebuild format. Change the asset, save its definition, refresh the snapshots, test, and commit them together. Use Git commits/tags for compatible revisions; change ::1.0 only for incompatible contracts.
+Canonical library: otls/rect_grow.1.0.hdalc. Read-only network/parameter/VEX snapshots under src/ document the definition. The installed hotl tool refused to expand the limited-commercial library fully, so these snapshots are not a lossless rebuild format. Change the asset, save its definition, refresh the snapshots, test, and commit them together. Use Git commits/tags for compatible revisions; change ::1.0 only for incompatible contracts.

@@ -2,16 +2,16 @@
 
 用于矩形分块、铰链展开和渐进生长的 SOP HDA。
 
-**正式维护入口：`otls/hendasheng.rect_grow.1.0.hdalc`。** 之前的 `Rect_Growth_Master_v001.hiplc` 是封装前的场景快照；后续不要把不同场景里的 subnet 副本当成并行主版本。
+**正式维护入口：`otls/rect_grow.1.0.hdalc`。** 之前的 `Rect_Growth_Master_v001.hiplc` 是封装前的场景快照；后续不要把不同场景里的 subnet 副本当成并行主版本。
 
 ## 安装
 
 1. 在 Houdini 选择 **Assets → Install Asset Library**。
-2. 安装 `otls/hendasheng.rect_grow.1.0.hdalc`。
+2. 安装 `otls/rect_grow.1.0.hdalc`。
 3. 在 Geometry 内按 Tab 搜索 **Rect Grow**。
 4. 第一个输入接多边形几何；第二个输入可选，接带 `mask` 的几何。
 
-节点类型为 `hendasheng::rect_grow::1.0`，定义版本为 `1.0.0`。本次在 **Houdini 22.0.508** 验证。资产按当前 Houdini 许可保存为 `.hdalc`，请使用相应许可兼容的 Houdini 环境，不要通过改扩展名转换许可格式。
+节点类型为 `rect_grow::1.0`，定义版本为 `1.0.0`。本次在 **Houdini 22.0.508** 验证。资产按当前 Houdini 许可保存为 `.hdalc`，请使用相应许可兼容的 Houdini 环境，不要通过改扩展名转换许可格式。
 
 ## 输入和输出
 
