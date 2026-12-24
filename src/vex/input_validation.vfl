@@ -1,0 +1,6 @@
+vector a=getbbox_min(0),b=getbbox_max(0);
+vector c=getbbox_min(1),d=getbbox_max(1);
+float ref=max(length(b-a),1e-9);
+float outside=max(max(max(a.x-c.x,a.y-c.y),a.z-c.z),max(max(d.x-b.x,d.y-b.y),d.z-b.z));
+i@surface_required=(outside>ref*1e-5 || nprimitives(1)==0);
+f@bounds_error=outside/ref;

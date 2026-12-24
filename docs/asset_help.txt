@@ -1,0 +1,31 @@
+= Rect Grow =
+
+Rectangular fracture and hinge-based unfolding growth. Operator: hendasheng::rect_grow::1.0. Library is Houdini Indie (.hdalc).
+
+== Inputs ==
+
+1. Polygon geometry (required). No scene-specific object paths are needed.
+2. Optional geometry carrying a scalar mask attribute in [0,1]. Detail, primitive, point and vertex masks are supported. Point/vertex interpolation takes priority, then primitive, then detail. Point-only masks use nearest-point lookup. When connected, the mask replaces time/path progress; an input without mask therefore suppresses growth.
+
+== Outputs ==
+
+0. Capped animated pieces, unpacked polygons.
+1. Open animated surface with point v and rect_growth_id. Use this output for velocity motion blur.
+2. Static fractured geometry.
+3. Active piece centroids (0 < growth < 1), with stable name and point v. Empty after growth completes is expected.
+
+== Controls ==
+
+Cells Along Longest Side controls fracture density; costs rise rapidly with divisions. Seed Relative X/Y/Z is a normalized bounding-box location. Start Frame and Total Growth Frames control the time-driven schedule. Piece Rotation Duration and Edge Reveal Frames control per-piece transitions. Unfold Angle controls the initial hinge rotation. Arrival Stagger adds stable timing variation. Growth Speed Curve is a nonnegative relative speed integrated and normalized over Total Growth Frames; all zero falls back to uniform speed.
+
+== Attributes ==
+
+piece_name is fracture identity; name restores the source primitive name when one exists. Output 1 computes point velocity before removing unreached pieces, matching rect_growth_id. Output 3 matches centroid velocities by name before active filtering. v is in Houdini units per second. Capped output currently has no computed point v.
+
+== Requirements and limits ==
+
+Validated on Houdini 22.0.508. Core asset uses stock SOPs and VEX; MOPs and SideFX Labs are used by the supplied building example outside the asset. This is procedural animation, not a collision or rigid-body solver. Nonmanifold geometry may produce Boolean and cap warnings. Input topology must remain stable for reliable velocity. There is no promise of collision-free unfolding or inherited parent transforms.
+
+== Maintenance ==
+
+Canonical library: otls/hendasheng.rect_grow.1.0.hdalc. Read-only network/parameter/VEX snapshots under src/ document the definition. The installed hotl tool refused to expand the limited-commercial library fully, so these snapshots are not a lossless rebuild format. Change the asset, save its definition, refresh the snapshots, test, and commit them together. Use Git commits/tags for compatible revisions; change ::1.0 only for incompatible contracts.

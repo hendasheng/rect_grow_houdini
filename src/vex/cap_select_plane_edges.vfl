@@ -1,0 +1,14 @@
+int iter=detail(1,"iteration",0);
+int cp[]=primpoints(2,iter);
+vector origin=point(2,"P",cp[0]);
+vector normal=prim_normal(2,iter,set(0.5,0.5,0));
+float tol=max(length(getbbox_size(3))*1e-6,1e-8);
+int h=primhedge(0,@primnum), first=h;
+if(h>=0) do{
+ int a=hedge_srcpoint(0,h),b=hedge_dstpoint(0,h);
+ vector pa=point(0,"P",a),pb=point(0,"P",b);
+ int selected=inpointgroup(0,"__never__",a);
+ selected=hedge_equivcount(0,h)==1 && inedgegroup(0,"new_cut_edges",a,b) && abs(dot(pa-origin,normal))<tol && abs(dot(pb-origin,normal))<tol;
+ setedgegroup(0,"current_cut_plane_edges",a,b,selected);
+ h=hedge_next(0,h);
+}while(h>=0 && h!=first);

@@ -1,0 +1,34 @@
+vector inputsize=getbbox_size(3); float ref=max(max(inputsize.x,inputsize.y),inputsize.z); float tol=max(ref*0.000035,1e-9); vector origin=lerp(getbbox_min(3),getbbox_max(3),set(ch("../GROW_INPUT/seedx"),ch("../GROW_INPUT/seedy"),ch("../GROW_INPUT/seedz")));
+int pt=primpoint(0,@primnum,0);
+string key=point(0,"name",pt);
+int g=findattribval(1,"point","name",key);
+int prev=g>=0?point(1,"prevpt",g):-1;
+v@hinge=point(0,"P",pt); v@axis=set(1,0,0); i@hinge_valid=0;
+if(prev>=0){
+ string pk=point(1,"name",prev);
+ int faces[]=findattribval(2,"prim","name",key);
+ float best=-1e18;
+ foreach(int face;faces){
+
+  int fp[]=primpoints(2,face); vector fc=0;
+  foreach(int p;fp) fc+=point(2,"P",p);
+  fc/=max(len(fp),1);
+  int hit; vector uv;
+  float dist=xyzdist(2,sprintf("@name=%s",pk),fc,hit,uv);
+
+  for(int j=0;j<len(fp);j++){
+   vector a=point(2,"P",fp[j]), b=point(2,"P",fp[(j+1)%len(fp)]);
+   vector edge=b-a; float l=length(edge); if(l<tol*0.1) continue;
+   vector mid=(a+b)*0.5;
+   float contact=xyzdist(2,sprintf("@name=%s",pk),mid,hit,uv);
+   if(contact>tol) continue;
+   float score=l*(1-abs(normalize(edge).y))-(mid.y-getbbox_min(3).y)*0.001;
+   if(score>best){best=score;v@hinge=mid;v@axis=normalize(edge);i@hinge_valid=1;}
+  }
+ }
+}
+f@pathcost=g>=0?point(1,"cost",g):1e18;
+i@parent=prev;
+if(g>=0){int root=g; for(int k=0;k<npoints(1);k++){int p=point(1,"prevpt",root);if(p<0)break;root=p;} vector rp=point(1,"P",root);f@pathcost+=distance(rp,origin);}
+
+f@pathcost/=max(ref/max(ch("../GROW_INPUT/divisions"),1),1e-9);

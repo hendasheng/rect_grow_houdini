@@ -1,0 +1,16 @@
+# Houdini generated files
+backup/
+**/backup/
+*.hiplc~
+*.hip~
+*.bak
+*.autosave
+*.sim
+*.bgeo
+*.bgeo.sc
+*.vdb
+cache/
+render/
+__pycache__/
+.DS_Store
+Thumbs.db

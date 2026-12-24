@@ -1,0 +1,8 @@
+*.hdalc binary
+*.hda binary
+*.hiplc binary
+*.hip binary
+*.md text eol=lf
+*.json text eol=lf
+*.vfl text eol=lf
+*.txt text eol=lf

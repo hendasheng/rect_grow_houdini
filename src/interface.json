@@ -1,0 +1,209 @@
+{
+  "node_path": "/obj/geo2/RECT_GROWTH",
+  "type": "hendasheng::rect_grow::1.0",
+  "folder": null,
+  "entry_count": 15,
+  "truncated": false,
+  "entries": [
+    {
+      "name": "growth",
+      "label": "Growth",
+      "type": "Folder",
+      "num_components": 1,
+      "is_hidden": false,
+      "default_value": 0,
+      "naming_scheme": "Base1",
+      "folder_type": "Tabs",
+      "children": [
+        {
+          "name": "divisions",
+          "label": "Cells Along Longest Side",
+          "type": "Int",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            14
+          ],
+          "min": 1,
+          "max": 30,
+          "min_is_strict": true,
+          "max_is_strict": false,
+          "naming_scheme": "Base1",
+          "help": "Number of rectangular cells along the longest bounding-box dimension. Higher values increase Boolean fracture cost."
+        },
+        {
+          "name": "sepparm",
+          "label": "",
+          "type": "Separator",
+          "num_components": 0,
+          "is_hidden": false,
+          "default_value": null,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "seedx",
+          "label": "Seed Relative X",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            0.5
+          ],
+          "min": 0,
+          "max": 1,
+          "min_is_strict": false,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "seedy",
+          "label": "Seed Relative Y",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            0
+          ],
+          "min": 0,
+          "max": 1,
+          "min_is_strict": false,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "seedz",
+          "label": "Seed Relative Z",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            0.5
+          ],
+          "min": 0,
+          "max": 1,
+          "min_is_strict": false,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "sepparm2",
+          "label": "",
+          "type": "Separator",
+          "num_components": 0,
+          "is_hidden": false,
+          "default_value": null,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "start",
+          "label": "Start Frame",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            1
+          ],
+          "min": 0,
+          "max": 10,
+          "min_is_strict": false,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "growth_frames",
+          "label": "Total Growth Frames",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            200
+          ],
+          "min": 1,
+          "max": 300,
+          "min_is_strict": true,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "sepparm3",
+          "label": "",
+          "type": "Separator",
+          "num_components": 0,
+          "is_hidden": false,
+          "default_value": null,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "duration",
+          "label": "Piece Rotation Duration",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            36
+          ],
+          "min": 1,
+          "max": 120,
+          "min_is_strict": true,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "angle",
+          "label": "Unfold Angle",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            150
+          ],
+          "min": 0,
+          "max": 180,
+          "min_is_strict": false,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "birth_frames",
+          "label": "Edge Reveal Frames",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            12
+          ],
+          "min": 1,
+          "max": 60,
+          "min_is_strict": true,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        },
+        {
+          "name": "stagger",
+          "label": "Arrival Stagger",
+          "type": "Float",
+          "num_components": 1,
+          "is_hidden": false,
+          "default_value": [
+            0.65
+          ],
+          "min": 0,
+          "max": 1,
+          "min_is_strict": false,
+          "max_is_strict": false,
+          "naming_scheme": "Base1"
+        }
+      ]
+    },
+    {
+      "name": "speed_curve",
+      "label": "Growth Speed Curve",
+      "type": "Ramp",
+      "num_components": 1,
+      "is_hidden": false,
+      "default_value": 2,
+      "naming_scheme": "Base1",
+      "help": "Relative nonnegative speed over time. Area is normalized to Total Growth Frames. Descending curve means fast then slow. Zero pauses; an entirely zero curve falls back to uniform speed."
+    }
+  ]
+}

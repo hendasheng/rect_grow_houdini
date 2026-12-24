@@ -1,0 +1,1162 @@
+{
+  "inside": "/obj/geo2/RECT_GROWTH",
+  "recursive": true,
+  "node_type": null,
+  "patterns": null,
+  "non_default_only": true,
+  "nodes_scanned": 59,
+  "nodes_matched": 50,
+  "matched": 150,
+  "returned": 150,
+  "truncated": false,
+  "rows": [
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_pack",
+      "parm": "newname",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_pack",
+      "parm": "pack_geo",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "class",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "snippet",
+      "value": "int pt=primpoint(0,@primnum,0);\nstring key=point(0,\"name\",pt);\nfloat spacing=max(chf(\"frames_per_unit\"),0);\nfloat delay=f@pathcost*spacing+rand(random_shash(key))*spacing*chf(\"stagger\");\ndelay-=detail(0,\"first_growth_delay\",0);\nfloat progress=detail(0,\"clock_progress\",0);\nfloat virtual_end=detail(0,\"growth_time_span\",0);\nfloat age=progress*virtual_end-delay;\nfloat duration=max(chf(\"duration\"),1);\nfloat t=clamp(age/duration,0,1);\nif(f@pathcost>1e10 || f@pathcost<0) t=0;\nint usemask=chi(\"mask_connected\");\nif(usemask){\n vector restpos=point(0,\"P\",pt);\n float mask=0;\n int mp=-1; vector uv=0;\n if(nprimitives(2)>0) xyzdist(2,restpos,mp,uv);\n if(hasdetailattrib(2,\"mask\")) mask=detail(2,\"mask\",0);\n if(hasprimattrib(2,\"mask\") && mp>=0) mask=prim(2,\"mask\",mp);\n if(haspointattrib(2,\"mask\") || hasvertexattrib(2,\"mask\")){\n  if(mp>=0) mask=primuv(2,\"mask\",mp,uv);\n  else if(npoints(2)>0) mask=point(2,\"mask\",nearpoint(2,restpos));\n }\n t=clamp(mask,0,1);\n if(t<1e-6) t=0;\n if(t>1-1e-6) t=1;\n}\nf@growth=t;\nfloat e=t*t*t*(t*(t*6-15)+10);\nfloat birth=clamp(age/max(chf(\"birth_frames\"),0.001),0,1);\nif(usemask) birth=t;\nbirth=birth*birth*birth*(birth*(birth*6-15)+10);\nf@reveal=birth;\nvector axis=normalize(v@axis);\nmatrix3 axial=outerproduct(axis,axis);\nmatrix3 grow=axial+(ident()-axial)*birth;\nmatrix3 rot=ident(); rotate(rot,radians(chf(\"angle\"))*(1-e),axis);\nmatrix3 motion=grow*rot;\nmatrix3 base=primintrinsic(0,\"transform\",@primnum);\nvector pos=point(0,\"P\",pt);\nsetprimintrinsic(0,\"transform\",@primnum,base*motion,\"set\");\nsetpointattrib(0,\"P\",pt,v@hinge+(pos-v@hinge)*motion,\"set\");",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "start",
+      "value": 1,
+      "raw_value": "ch(\"../start\")",
+      "is_at_default": false,
+      "default": 1
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "duration",
+      "value": 36,
+      "raw_value": "ch(\"../duration\")",
+      "is_at_default": false,
+      "default": 24
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "angle",
+      "value": 150,
+      "raw_value": "ch(\"../angle\")",
+      "is_at_default": false,
+      "default": 150
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "birth_frames",
+      "value": 12,
+      "raw_value": "ch(\"../birth_frames\")",
+      "is_at_default": false,
+      "default": 12
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "stagger",
+      "value": 0.65,
+      "raw_value": "ch(\"../stagger\")",
+      "is_at_default": false,
+      "default": 0.65
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_animate",
+      "parm": "mask_connected",
+      "value": 1,
+      "raw_value": "strlen(opinputpath(\"..\",1))>0",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/unpack1",
+      "parm": "transfer_attributes",
+      "value": "name growth reveal pathcost",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_seed",
+      "parm": "grouptype",
+      "value": 1,
+      "raw_value": "point",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_seed",
+      "parm": "groupname1",
+      "value": "seed",
+      "is_at_default": false,
+      "default": "group1"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_seed",
+      "parm": "snippet1",
+      "value": "@ptnum == nearpoint(0, sprintf(\"@component=%d\", i@component), lerp(getbbox_min(1),getbbox_max(1),set(ch(\"../GROW_INPUT/seedx\"),ch(\"../GROW_INPUT/seedy\"),ch(\"../GROW_INPUT/seedz\"))))",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_shortest_paths",
+      "parm": "startpts",
+      "value": "seed",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_shortest_paths",
+      "parm": "endpts",
+      "value": "*",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_shortest_paths",
+      "parm": "outputpaths",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_shortest_paths",
+      "parm": "multiplicity",
+      "value": 2,
+      "raw_value": "anytoeach",
+      "is_at_default": false,
+      "default": 1
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_shortest_paths",
+      "parm": "keep",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_shortest_paths",
+      "parm": "enableoutputprevptnum",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_hide_unreached",
+      "parm": "group",
+      "value": "@growth<=0",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_hide_unreached",
+      "parm": "grouptype",
+      "value": 4,
+      "raw_value": "prims",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "orient",
+      "value": 1,
+      "raw_value": "yz",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "sizex",
+      "value": 2,
+      "raw_value": "2*max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "sizey",
+      "value": 2,
+      "raw_value": "2*max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "tx",
+      "value": -0.1121194,
+      "raw_value": "bbox(\"../GROW_INPUT\",D_XMIN)+(max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1))",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "ty",
+      "value": 0,
+      "raw_value": "centroid(\"../GROW_INPUT\",D_Y)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "tz",
+      "value": -0.000001907349,
+      "raw_value": "centroid(\"../GROW_INPUT\",D_Z)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "rows",
+      "value": 2,
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_x",
+      "parm": "cols",
+      "value": 2,
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_cuts_x",
+      "parm": "ncy",
+      "value": 5,
+      "raw_value": "max(1,ceil(bbox(\"../GROW_INPUT\",D_XSIZE)/(max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1)))-1)",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_cuts_x",
+      "parm": "tx",
+      "value": 0.07142857,
+      "raw_value": "max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "sizex",
+      "value": 2,
+      "raw_value": "2*max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "sizey",
+      "value": 2,
+      "raw_value": "2*max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "tx",
+      "value": 0,
+      "raw_value": "centroid(\"../GROW_INPUT\",D_X)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "ty",
+      "value": -0.4285714,
+      "raw_value": "bbox(\"../GROW_INPUT\",D_YMIN)+(max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1))",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "tz",
+      "value": -0.000001907349,
+      "raw_value": "centroid(\"../GROW_INPUT\",D_Z)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "rows",
+      "value": 2,
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_y",
+      "parm": "cols",
+      "value": 2,
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_cuts_y",
+      "parm": "ncy",
+      "value": 13,
+      "raw_value": "max(1,ceil(bbox(\"../GROW_INPUT\",D_YSIZE)/(max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1)))-1)",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_cuts_y",
+      "parm": "ty",
+      "value": 0.07142857,
+      "raw_value": "max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "orient",
+      "value": 0,
+      "raw_value": "xy",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "sizex",
+      "value": 2,
+      "raw_value": "2*max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "sizey",
+      "value": 2,
+      "raw_value": "2*max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "tx",
+      "value": 0,
+      "raw_value": "centroid(\"../GROW_INPUT\",D_X)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "ty",
+      "value": 0,
+      "raw_value": "centroid(\"../GROW_INPUT\",D_Y)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "tz",
+      "value": -0.07150432,
+      "raw_value": "bbox(\"../GROW_INPUT\",D_ZMIN)+(max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1))",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "rows",
+      "value": 2,
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_plane_z",
+      "parm": "cols",
+      "value": 2,
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_cuts_z",
+      "parm": "ncy",
+      "value": 4,
+      "raw_value": "max(1,ceil(bbox(\"../GROW_INPUT\",D_ZSIZE)/(max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1)))-1)",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_cuts_z",
+      "parm": "tz",
+      "value": 0.07142857,
+      "raw_value": "max(bbox(\"../GROW_INPUT\",D_XSIZE),max(bbox(\"../GROW_INPUT\",D_YSIZE),bbox(\"../GROW_INPUT\",D_ZSIZE)))/max(ch(\"../GROW_INPUT/divisions\"),1)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_fracture",
+      "parm": "outputpieceattrib",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_contact_hinges",
+      "parm": "class",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_contact_hinges",
+      "parm": "snippet",
+      "value": "vector inputsize=getbbox_size(3); float ref=max(max(inputsize.x,inputsize.y),inputsize.z); float tol=max(ref*0.000035,1e-9); vector origin=lerp(getbbox_min(3),getbbox_max(3),set(ch(\"../GROW_INPUT/seedx\"),ch(\"../GROW_INPUT/seedy\"),ch(\"../GROW_INPUT/seedz\")));\nint pt=primpoint(0,@primnum,0);\nstring key=point(0,\"name\",pt);\nint g=findattribval(1,\"point\",\"name\",key);\nint prev=g>=0?point(1,\"prevpt\",g):-1;\nv@hinge=point(0,\"P\",pt); v@axis=set(1,0,0); i@hinge_valid=0;\nif(prev>=0){\n string pk=point(1,\"name\",prev);\n int faces[]=findattribval(2,\"prim\",\"name\",key);\n float best=-1e18;\n foreach(int face;faces){\n  \n  int fp[]=primpoints(2,face); vector fc=0;\n  foreach(int p;fp) fc+=point(2,\"P\",p);\n  fc/=max(len(fp),1);\n  int hit; vector uv;\n  float dist=xyzdist(2,sprintf(\"@name=%s\",pk),fc,hit,uv);\n  \n  for(int j=0;j<len(fp);j++){\n   vector a=point(2,\"P\",fp[j]), b=point(2,\"P\",fp[(j+1)%len(fp)]);\n   vector edge=b-a; float l=length(edge); if(l<tol*0.1) continue;\n   vector mid=(a+b)*0.5;\n   float contact=xyzdist(2,sprintf(\"@name=%s\",pk),mid,hit,uv);\n   if(contact>tol) continue;\n   float score=l*(1-abs(normalize(edge).y))-(mid.y-getbbox_min(3).y)*0.001;\n   if(score>best){best=score;v@hinge=mid;v@axis=normalize(edge);i@hinge_valid=1;}\n  }\n }\n}\nf@pathcost=g>=0?point(1,\"cost\",g):1e18;\ni@parent=prev;\nif(g>=0){int root=g; for(int k=0;k<npoints(1);k++){int p=point(1,\"prevpt\",root);if(p<0)break;root=p;} vector rp=point(1,\"P\",root);f@pathcost+=distance(rp,origin);}\n\nf@pathcost/=max(ref/max(ch(\"../GROW_INPUT/divisions\"),1),1e-9);\n",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_graph_components",
+      "parm": "attribname",
+      "value": "component",
+      "is_at_default": false,
+      "default": "class"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/GROW_INPUT",
+      "parm": "divisions",
+      "value": 14,
+      "raw_value": "ch(\"../divisions\")",
+      "is_at_default": false,
+      "default": 14
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/GROW_INPUT",
+      "parm": "seedx",
+      "value": 0.5,
+      "raw_value": "ch(\"../seedx\")",
+      "is_at_default": false,
+      "default": 0.5
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/GROW_INPUT",
+      "parm": "seedy",
+      "value": 0,
+      "raw_value": "ch(\"../seedy\")",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/GROW_INPUT",
+      "parm": "seedz",
+      "value": 1.62,
+      "raw_value": "ch(\"../seedz\")",
+      "is_at_default": false,
+      "default": 0.5
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_clean_identity",
+      "parm": "ptdel",
+      "value": "name cost prevpt origpt component growth hinge axis pathcost parent hinge_valid",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_clean_identity",
+      "parm": "primdel",
+      "value": "name piece cost prevpt origpt component growth hinge axis pathcost parent hinge_valid",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_restore_prim_name",
+      "parm": "inname",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_restore_prim_name",
+      "parm": "outclass",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_restore_prim_name",
+      "parm": "method",
+      "value": 8,
+      "raw_value": "first",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_restore_prim_name",
+      "parm": "deletein",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_source_names",
+      "parm": "ptdel",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_source_names",
+      "parm": "overwrite",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_source_names",
+      "parm": "frompr0",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_source_names",
+      "parm": "topr0",
+      "value": "piece_name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_source_names",
+      "parm": "frompr1",
+      "value": "source_name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_source_names",
+      "parm": "topr1",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_clean_groups",
+      "parm": "grouptype1",
+      "value": 2,
+      "raw_value": "prims",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_capped_clean_groups",
+      "parm": "group1",
+      "value": "piece*",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_source_names",
+      "parm": "ptdel",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_source_names",
+      "parm": "overwrite",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_source_names",
+      "parm": "frompr0",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_source_names",
+      "parm": "topr0",
+      "value": "piece_name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_source_names",
+      "parm": "frompr1",
+      "value": "source_name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_source_names",
+      "parm": "topr1",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_clean_groups",
+      "parm": "grouptype1",
+      "value": 2,
+      "raw_value": "prims",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/grow_open_clean_groups",
+      "parm": "group1",
+      "value": "piece*",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/output0",
+      "parm": "outputidx",
+      "value": 0,
+      "is_at_default": false,
+      "default": 0,
+      "default_expression": "max(opdigits(\".\"),0)"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "inname",
+      "value": "pathcost",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "inclass",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "outclass",
+      "value": 0,
+      "raw_value": "detail",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "method",
+      "value": 0,
+      "raw_value": "max",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "useoutname",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "outname",
+      "value": "max_pathcost",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_cost_range",
+      "parm": "deletein",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/output_open",
+      "parm": "outputidx",
+      "value": 1,
+      "is_at_default": false,
+      "default": 0,
+      "default_expression": "max(opdigits(\".\"),0)"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/output_fracture",
+      "parm": "outputidx",
+      "value": 2,
+      "is_at_default": false,
+      "default": 0,
+      "default_expression": "max(opdigits(\".\"),0)"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_speed_integral",
+      "parm": "class",
+      "value": 0,
+      "raw_value": "detail",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_speed_integral",
+      "parm": "snippet",
+      "value": "float phase=clamp((@Frame-ch(\"../start\")+1)/max(ch(\"../growth_frames\"),1),0,1);\nfloat total=0, elapsed=0;\nint samples=512;\nfor(int i=0;i<samples;i++){\n float a=float(i)/samples, b=float(i+1)/samples;\n float va=max(chramp(\"../speed_curve\",a),0), vb=max(chramp(\"../speed_curve\",b),0);\n float dt=b-a;\n total+=dt*(va+vb)*0.5;\n float x=clamp((phase-a)/dt,0,1);\n elapsed+=dt*(va*x+(vb-va)*x*x*0.5);\n}\nf@clock_progress=total>1e-8?clamp(elapsed/total,0,1):phase;\nfloat min_delay=1e18,max_delay=0;\nfloat spacing=max(ch(\"../grow_animate/frames_per_unit\"),0);\nfloat stagger=ch(\"../stagger\");\nfor(int pr=0;pr<nprimitives(0);pr++){\n float cost=prim(0,\"pathcost\",pr);\n if(cost<0 || cost>1e10)continue;\n int pt=primpoint(0,pr,0);string key=point(0,\"name\",pt);\n float delay=cost*spacing+rand(random_shash(key))*spacing*stagger;\n min_delay=min(min_delay,delay);max_delay=max(max_delay,delay);\n}\nif(min_delay>1e17)min_delay=0;\nf@first_growth_delay=min_delay;\nf@growth_time_span=max_delay-min_delay+max(ch(\"../duration\"),ch(\"../birth_frames\"));\n",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_fracture_surface",
+      "parm": "outputpieceattrib",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_fracture_surface",
+      "parm": "outputexteriorseamedges",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_fracture_surface",
+      "parm": "exteriorseamedges",
+      "value": "new_cut_edges",
+      "is_at_default": false,
+      "default": "outsideseams"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/rect_fracture_surface",
+      "parm": "inputsurface",
+      "value": 1,
+      "raw_value": "surface",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/source_name_optional",
+      "parm": "class",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/source_name_optional",
+      "parm": "snippet",
+      "value": "s@source_name=hasprimattrib(0,\"name\")?prim(0,\"name\",@primnum):\"\";",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/input_validation",
+      "parm": "class",
+      "value": 0,
+      "raw_value": "detail",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/input_validation",
+      "parm": "snippet",
+      "value": "vector a=getbbox_min(0),b=getbbox_max(0);\nvector c=getbbox_min(1),d=getbbox_max(1);\nfloat ref=max(length(b-a),1e-9);\nfloat outside=max(max(max(a.x-c.x,a.y-c.y),a.z-c.z),max(max(d.x-b.x,d.y-b.y),d.z-b.z));\ni@surface_required=(outside>ref*1e-5 || nprimitives(1)==0);\nf@bounds_error=outside/ref;",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/fracture_geometry_select",
+      "parm": "input",
+      "value": 0,
+      "raw_value": "detail(\"../input_validation\",\"surface_required\",0)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/fracture_graph_select",
+      "parm": "input",
+      "value": 0,
+      "raw_value": "detail(\"../input_validation\",\"surface_required\",0)",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_static_remove_caps",
+      "parm": "group",
+      "value": "inside",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_static_remove_caps",
+      "parm": "grouptype",
+      "value": 4,
+      "raw_value": "prims",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/growth_transform_points",
+      "parm": "snippet",
+      "value": "int pr[]=pointprims(0,@ptnum); matrix3 m=primintrinsic(0,\"transform\",pr[0]); 3@transform=m; f@growth=prim(0,\"growth\",pr[0]);f@reveal=prim(0,\"reveal\",pr[0]);f@pathcost=prim(0,\"pathcost\",pr[0]);",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_transform",
+      "parm": "pointvels",
+      "value": 0,
+      "is_at_default": false,
+      "default": 1
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_transform",
+      "parm": "docopyattribs",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_transform",
+      "parm": "attribstocopy",
+      "value": "growth reveal pathcost",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_growth_to_faces",
+      "parm": "inname",
+      "value": "growth reveal pathcost",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_growth_to_faces",
+      "parm": "outclass",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_growth_to_faces",
+      "parm": "method",
+      "value": 8,
+      "raw_value": "first",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_growth_to_faces",
+      "parm": "deletein",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_hide_unreached",
+      "parm": "group",
+      "value": "@growth<=0",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_direct_hide_unreached",
+      "parm": "grouptype",
+      "value": 4,
+      "raw_value": "prims",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_static_remove_unused_points",
+      "parm": "deldegengeo",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_static_remove_unused_points",
+      "parm": "delnans",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_planes_begin",
+      "parm": "blockpath",
+      "value": "../cap_planes_end",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_planes_metadata",
+      "parm": "method",
+      "value": 2,
+      "raw_value": "metadata",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_planes_metadata",
+      "parm": "blockpath",
+      "value": "../cap_planes_end",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_select_plane_edges",
+      "parm": "class",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_select_plane_edges",
+      "parm": "snippet",
+      "value": "int iter=detail(1,\"iteration\",0);\nint cp[]=primpoints(2,iter);\nvector origin=point(2,\"P\",cp[0]);\nvector normal=prim_normal(2,iter,set(0.5,0.5,0));\nfloat tol=max(length(getbbox_size(3))*1e-6,1e-8);\nint h=primhedge(0,@primnum), first=h;\nif(h>=0) do{\n int a=hedge_srcpoint(0,h),b=hedge_dstpoint(0,h);\n vector pa=point(0,\"P\",a),pb=point(0,\"P\",b);\n int selected=inpointgroup(0,\"__never__\",a);\n selected=hedge_equivcount(0,h)==1 && inedgegroup(0,\"new_cut_edges\",a,b) && abs(dot(pa-origin,normal))<tol && abs(dot(pb-origin,normal))<tol;\n setedgegroup(0,\"current_cut_plane_edges\",a,b,selected);\n h=hedge_next(0,h);\n}while(h>=0 && h!=first);",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_one_cut_plane",
+      "parm": "group",
+      "value": "current_cut_plane_edges",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_one_cut_plane",
+      "parm": "fillmode",
+      "value": 0,
+      "raw_value": "none",
+      "is_at_default": false,
+      "default": 4
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_one_cut_plane",
+      "parm": "completeloops",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_one_cut_plane",
+      "parm": "patchgrouptoggle",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_one_cut_plane",
+      "parm": "patchgroup",
+      "value": "inside",
+      "is_at_default": false,
+      "default": "patch"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_one_cut_plane",
+      "parm": "groupappend",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_planes_end",
+      "parm": "itermethod",
+      "value": 2,
+      "raw_value": "count",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_planes_end",
+      "parm": "iterations",
+      "value": 22,
+      "raw_value": "nprims(\"../rect_cutting_planes\")",
+      "is_at_default": false,
+      "default": 10
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/cap_planes_end",
+      "parm": "blockpath",
+      "value": "../cap_planes_begin",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/output_active_centroids",
+      "parm": "outputidx",
+      "value": 3,
+      "is_at_default": false,
+      "default": 0,
+      "default_expression": "max(opdigits(\".\"),0)"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_stable_piece_names",
+      "parm": "inname",
+      "value": "name",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_stable_piece_names",
+      "parm": "outclass",
+      "value": 1,
+      "raw_value": "primitive",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_stable_piece_names",
+      "parm": "method",
+      "value": 8,
+      "raw_value": "first",
+      "is_at_default": false,
+      "default": 2
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_stable_piece_names",
+      "parm": "deletein",
+      "value": 0,
+      "raw_value": "off",
+      "is_at_default": false,
+      "default": true
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroids_all_for_velocity",
+      "parm": "partitiontype",
+      "value": 0,
+      "raw_value": "primitives",
+      "is_at_default": false,
+      "default": 1
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroids_all_for_velocity",
+      "parm": "method",
+      "value": 1,
+      "raw_value": "bbox",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroids_all_for_velocity",
+      "parm": "transferattributes",
+      "value": "name growth reveal pathcost parent axis hinge",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_velocity",
+      "parm": "result",
+      "value": 3,
+      "raw_value": "velocity",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_velocity",
+      "parm": "velapproximation",
+      "value": 1,
+      "raw_value": "Central Difference",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_velocity",
+      "parm": "matchbyattribute",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroid_velocity",
+      "parm": "attributetomatch",
+      "value": "name",
+      "is_at_default": false,
+      "default": "id"
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroids_active_with_velocity",
+      "parm": "group",
+      "value": "@growth<=0 @growth>=1",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/centroids_active_with_velocity",
+      "parm": "grouptype",
+      "value": 3,
+      "raw_value": "points",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_stable_point_id",
+      "parm": "snippet",
+      "value": "i@rect_growth_id=@ptnum;",
+      "is_at_default": false,
+      "default": ""
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_surface_velocity",
+      "parm": "result",
+      "value": 3,
+      "raw_value": "velocity",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_surface_velocity",
+      "parm": "velapproximation",
+      "value": 1,
+      "raw_value": "Central Difference",
+      "is_at_default": false,
+      "default": 0
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_surface_velocity",
+      "parm": "matchbyattribute",
+      "value": 1,
+      "raw_value": "on",
+      "is_at_default": false,
+      "default": false
+    },
+    {
+      "node": "/obj/geo2/RECT_GROWTH/open_surface_velocity",
+      "parm": "attributetomatch",
+      "value": "rect_growth_id",
+      "is_at_default": false,
+      "default": "id"
+    }
+  ],
+  "skipped_inside_locked_assets": 124,
+  "note": "Nodes inside locked HDAs were not read; include_locked_assets=True reads them."
+}

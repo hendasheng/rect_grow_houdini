@@ -1,0 +1,25 @@
+float phase=clamp((@Frame-ch("../start")+1)/max(ch("../growth_frames"),1),0,1);
+float total=0, elapsed=0;
+int samples=512;
+for(int i=0;i<samples;i++){
+ float a=float(i)/samples, b=float(i+1)/samples;
+ float va=max(chramp("../speed_curve",a),0), vb=max(chramp("../speed_curve",b),0);
+ float dt=b-a;
+ total+=dt*(va+vb)*0.5;
+ float x=clamp((phase-a)/dt,0,1);
+ elapsed+=dt*(va*x+(vb-va)*x*x*0.5);
+}
+f@clock_progress=total>1e-8?clamp(elapsed/total,0,1):phase;
+float min_delay=1e18,max_delay=0;
+float spacing=max(ch("../grow_animate/frames_per_unit"),0);
+float stagger=ch("../stagger");
+for(int pr=0;pr<nprimitives(0);pr++){
+ float cost=prim(0,"pathcost",pr);
+ if(cost<0 || cost>1e10)continue;
+ int pt=primpoint(0,pr,0);string key=point(0,"name",pt);
+ float delay=cost*spacing+rand(random_shash(key))*spacing*stagger;
+ min_delay=min(min_delay,delay);max_delay=max(max_delay,delay);
+}
+if(min_delay>1e17)min_delay=0;
+f@first_growth_delay=min_delay;
+f@growth_time_span=max_delay-min_delay+max(ch("../duration"),ch("../birth_frames"));

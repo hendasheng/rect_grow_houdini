@@ -1,0 +1,42 @@
+int pt=primpoint(0,@primnum,0);
+string key=point(0,"name",pt);
+float spacing=max(chf("frames_per_unit"),0);
+float delay=f@pathcost*spacing+rand(random_shash(key))*spacing*chf("stagger");
+delay-=detail(0,"first_growth_delay",0);
+float progress=detail(0,"clock_progress",0);
+float virtual_end=detail(0,"growth_time_span",0);
+float age=progress*virtual_end-delay;
+float duration=max(chf("duration"),1);
+float t=clamp(age/duration,0,1);
+if(f@pathcost>1e10 || f@pathcost<0) t=0;
+int usemask=chi("mask_connected");
+if(usemask){
+ vector restpos=point(0,"P",pt);
+ float mask=0;
+ int mp=-1; vector uv=0;
+ if(nprimitives(2)>0) xyzdist(2,restpos,mp,uv);
+ if(hasdetailattrib(2,"mask")) mask=detail(2,"mask",0);
+ if(hasprimattrib(2,"mask") && mp>=0) mask=prim(2,"mask",mp);
+ if(haspointattrib(2,"mask") || hasvertexattrib(2,"mask")){
+  if(mp>=0) mask=primuv(2,"mask",mp,uv);
+  else if(npoints(2)>0) mask=point(2,"mask",nearpoint(2,restpos));
+ }
+ t=clamp(mask,0,1);
+ if(t<1e-6) t=0;
+ if(t>1-1e-6) t=1;
+}
+f@growth=t;
+float e=t*t*t*(t*(t*6-15)+10);
+float birth=clamp(age/max(chf("birth_frames"),0.001),0,1);
+if(usemask) birth=t;
+birth=birth*birth*birth*(birth*(birth*6-15)+10);
+f@reveal=birth;
+vector axis=normalize(v@axis);
+matrix3 axial=outerproduct(axis,axis);
+matrix3 grow=axial+(ident()-axial)*birth;
+matrix3 rot=ident(); rotate(rot,radians(chf("angle"))*(1-e),axis);
+matrix3 motion=grow*rot;
+matrix3 base=primintrinsic(0,"transform",@primnum);
+vector pos=point(0,"P",pt);
+setprimintrinsic(0,"transform",@primnum,base*motion,"set");
+setpointattrib(0,"P",pt,v@hinge+(pos-v@hinge)*motion,"set");

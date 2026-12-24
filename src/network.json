@@ -1,0 +1,1279 @@
+{
+  "asset_type": "hendasheng::rect_grow::1.0",
+  "note": "Read-only snapshot; source input connections shown resolved against the authoring example. The HDA itself uses indirect inputs 0 and 1.",
+  "network": {
+    "path": "/obj/geo2/RECT_GROWTH",
+    "node_count": 59,
+    "nodes": [
+      {
+        "name": "grow_pack",
+        "type": "assemble",
+        "position": [
+          -7.87454,
+          -5.2438
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_animate",
+        "type": "attribwrangle",
+        "position": [
+          -16.9373,
+          -10.3059
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "OUT_GROWTH_TEST",
+        "type": "null",
+        "position": [
+          -16.9343,
+          -13.4465
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "unpack1",
+        "type": "unpack",
+        "position": [
+          -15.3143,
+          -14.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_seed",
+        "type": "groupexpression",
+        "position": [
+          -13.3129,
+          -3.1461
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_shortest_paths",
+        "type": "findshortestpath",
+        "position": [
+          -13.3129,
+          -4.1461
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "OUT_GROWTH_GRAPH",
+        "type": "null",
+        "position": [
+          -13.3129,
+          -5.2488
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_hide_unreached",
+        "type": "blast",
+        "position": [
+          -16.9343,
+          -11.3438
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_plane_x",
+        "type": "grid",
+        "position": [
+          -6.19699,
+          6.006
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_cuts_x",
+        "type": "copyxform",
+        "position": [
+          -6.19699,
+          5.1118
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_plane_y",
+        "type": "grid",
+        "position": [
+          -3.16709,
+          6.006
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_cuts_y",
+        "type": "copyxform",
+        "position": [
+          -3.16709,
+          5.1118
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_plane_z",
+        "type": "grid",
+        "position": [
+          0,
+          6.1118
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_cuts_z",
+        "type": "copyxform",
+        "position": [
+          0,
+          5.1118
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_cutting_planes",
+        "type": "merge",
+        "position": [
+          -3.16824,
+          3.75112
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_fracture",
+        "type": "booleanfracture",
+        "position": [
+          -7.48754,
+          1.05535
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_contact_hinges",
+        "type": "attribwrangle",
+        "position": [
+          -15.3173,
+          -6.98535
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_graph_components",
+        "type": "connectivity",
+        "position": [
+          -13.3129,
+          -2.1461
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "GROW_INPUT",
+        "type": "null",
+        "position": [
+          -9.86954,
+          6.001
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_clean_identity",
+        "type": "attribdelete",
+        "position": [
+          -8.23349,
+          2.426
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "null6",
+        "type": "null",
+        "position": [
+          -4.48044,
+          -7.61539
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "OUT_GROWTH_OPEN",
+        "type": "null",
+        "position": [
+          -6.89491,
+          -19.6321
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "OUT_GROWTH_CAPPED",
+        "type": "null",
+        "position": [
+          -15.3143,
+          -18.6321
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_restore_prim_name",
+        "type": "attribpromote",
+        "position": [
+          -16.9378,
+          -12.3438
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_capped_source_names",
+        "type": "attribute",
+        "position": [
+          -15.3178,
+          -15.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_capped_clean_groups",
+        "type": "groupdelete",
+        "position": [
+          -15.3143,
+          -16.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_open_source_names",
+        "type": "attribute",
+        "position": [
+          -6.89836,
+          -17.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "grow_open_clean_groups",
+        "type": "groupdelete",
+        "position": [
+          -6.89491,
+          -18.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "output0",
+        "type": "output",
+        "position": [
+          -15.3143,
+          -19.7248
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "growth_cost_range",
+        "type": "attribpromote",
+        "position": [
+          -15.3178,
+          -8.02325
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "output_open",
+        "type": "output",
+        "position": [
+          -6.89491,
+          -20.7248
+        ],
+        "flags": {
+          "display": true,
+          "render": true,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "output_fracture",
+        "type": "output",
+        "position": [
+          -1.93192,
+          -11.5022
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "growth_speed_integral",
+        "type": "attribwrangle",
+        "position": [
+          -15.3173,
+          -9.06315
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "rect_fracture_surface",
+        "type": "booleanfracture",
+        "position": [
+          -4.48044,
+          1.05535
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "source_name_optional",
+        "type": "attribwrangle",
+        "position": [
+          -9.09141,
+          3.62555
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "input_validation",
+        "type": "attribwrangle",
+        "position": [
+          -8.50177,
+          -1.8076
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "fracture_geometry_select",
+        "type": "switch",
+        "position": [
+          -4.48044,
+          -6.45309
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "fracture_graph_select",
+        "type": "switch",
+        "position": [
+          -13.3129,
+          -1.0865
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_static_remove_caps",
+        "type": "blast",
+        "position": [
+          -9.30042,
+          -11.5022
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "growth_transform_points",
+        "type": "attribwrangle",
+        "position": [
+          -5.52454,
+          -13.2748
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_direct_transform",
+        "type": "xformpieces",
+        "position": [
+          -6.89491,
+          -14.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_direct_growth_to_faces",
+        "type": "attribpromote",
+        "position": [
+          -6.89836,
+          -15.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_direct_hide_unreached",
+        "type": "blast",
+        "position": [
+          -6.89491,
+          -16.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_static_remove_unused_points",
+        "type": "clean",
+        "position": [
+          -9.30042,
+          -12.5023
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "cap_planes_begin",
+        "type": "block_begin",
+        "position": [
+          2.36203,
+          -1.08915
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "cap_planes_metadata",
+        "type": "block_begin",
+        "position": [
+          -0.778587,
+          -1.08915
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "cap_select_plane_edges",
+        "type": "attribwrangle",
+        "position": [
+          -0.783187,
+          -2.79296
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "cap_one_cut_plane",
+        "type": "polyfill",
+        "position": [
+          -0.780187,
+          -3.83086
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "cap_planes_end",
+        "type": "block_end",
+        "position": [
+          -0.778587,
+          -4.87726
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "capped_output_normals",
+        "type": "normal",
+        "position": [
+          -15.3143,
+          -17.5294
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "OUT_ACTIVE_CENTROIDS",
+        "type": "null",
+        "position": [
+          -20.5118,
+          -16.3178
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "output_active_centroids",
+        "type": "output",
+        "position": [
+          -20.5118,
+          -17.212
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "centroid_stable_piece_names",
+        "type": "attribpromote",
+        "position": [
+          -15.2399,
+          -12.238
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "centroids_all_for_velocity",
+        "type": "extractcentroid",
+        "position": [
+          -15.2399,
+          -13.1322
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "centroid_velocity",
+        "type": "trail",
+        "position": [
+          -15.2399,
+          -14.0264
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "centroids_active_with_velocity",
+        "type": "blast",
+        "position": [
+          -15.2399,
+          -14.9206
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "MASK_INPUT",
+        "type": "null",
+        "position": [
+          -5.08466,
+          9.41211
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_stable_point_id",
+        "type": "attribwrangle",
+        "position": [
+          -9.30042,
+          -13.3965
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      },
+      {
+        "name": "open_surface_velocity",
+        "type": "trail",
+        "position": [
+          -5.20396,
+          -16.4236
+        ],
+        "flags": {
+          "display": false,
+          "render": false,
+          "bypass": false
+        },
+        "has_errors": false
+      }
+    ],
+    "connections": [
+      {
+        "from": "null6",
+        "from_output": 0,
+        "to": "grow_pack",
+        "to_input": 0
+      },
+      {
+        "from": "growth_speed_integral",
+        "from_output": 0,
+        "to": "grow_animate",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_GROWTH_GRAPH",
+        "from_output": 0,
+        "to": "grow_animate",
+        "to_input": 1
+      },
+      {
+        "from": "MASK_INPUT",
+        "from_output": 0,
+        "to": "grow_animate",
+        "to_input": 2
+      },
+      {
+        "from": "grow_restore_prim_name",
+        "from_output": 0,
+        "to": "OUT_GROWTH_TEST",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_GROWTH_TEST",
+        "from_output": 0,
+        "to": "unpack1",
+        "to_input": 0
+      },
+      {
+        "from": "rect_graph_components",
+        "from_output": 0,
+        "to": "grow_seed",
+        "to_input": 0
+      },
+      {
+        "from": "GROW_INPUT",
+        "from_output": 0,
+        "to": "grow_seed",
+        "to_input": 1
+      },
+      {
+        "from": "grow_seed",
+        "from_output": 0,
+        "to": "grow_shortest_paths",
+        "to_input": 0
+      },
+      {
+        "from": "grow_shortest_paths",
+        "from_output": 0,
+        "to": "OUT_GROWTH_GRAPH",
+        "to_input": 0
+      },
+      {
+        "from": "grow_animate",
+        "from_output": 0,
+        "to": "grow_hide_unreached",
+        "to_input": 0
+      },
+      {
+        "from": "rect_plane_x",
+        "from_output": 0,
+        "to": "rect_cuts_x",
+        "to_input": 0
+      },
+      {
+        "from": "rect_plane_y",
+        "from_output": 0,
+        "to": "rect_cuts_y",
+        "to_input": 0
+      },
+      {
+        "from": "rect_plane_z",
+        "from_output": 0,
+        "to": "rect_cuts_z",
+        "to_input": 0
+      },
+      {
+        "from": "rect_cuts_x",
+        "from_output": 0,
+        "to": "rect_cutting_planes",
+        "to_input": 0
+      },
+      {
+        "from": "rect_cuts_y",
+        "from_output": 0,
+        "to": "rect_cutting_planes",
+        "to_input": 1
+      },
+      {
+        "from": "rect_cuts_z",
+        "from_output": 0,
+        "to": "rect_cutting_planes",
+        "to_input": 2
+      },
+      {
+        "from": "grow_clean_identity",
+        "from_output": 0,
+        "to": "rect_fracture",
+        "to_input": 0
+      },
+      {
+        "from": "rect_cutting_planes",
+        "from_output": 0,
+        "to": "rect_fracture",
+        "to_input": 1
+      },
+      {
+        "from": "grow_pack",
+        "from_output": 0,
+        "to": "rect_contact_hinges",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_GROWTH_GRAPH",
+        "from_output": 0,
+        "to": "rect_contact_hinges",
+        "to_input": 1
+      },
+      {
+        "from": "null6",
+        "from_output": 0,
+        "to": "rect_contact_hinges",
+        "to_input": 2
+      },
+      {
+        "from": "GROW_INPUT",
+        "from_output": 0,
+        "to": "rect_contact_hinges",
+        "to_input": 3
+      },
+      {
+        "from": "fracture_graph_select",
+        "from_output": 0,
+        "to": "rect_graph_components",
+        "to_input": 0
+      },
+      {
+        "from": "null15",
+        "from_output": 0,
+        "to": "GROW_INPUT",
+        "to_input": 0
+      },
+      {
+        "from": "source_name_optional",
+        "from_output": 0,
+        "to": "grow_clean_identity",
+        "to_input": 0
+      },
+      {
+        "from": "fracture_geometry_select",
+        "from_output": 0,
+        "to": "null6",
+        "to_input": 0
+      },
+      {
+        "from": "grow_open_clean_groups",
+        "from_output": 0,
+        "to": "OUT_GROWTH_OPEN",
+        "to_input": 0
+      },
+      {
+        "from": "capped_output_normals",
+        "from_output": 0,
+        "to": "OUT_GROWTH_CAPPED",
+        "to_input": 0
+      },
+      {
+        "from": "grow_hide_unreached",
+        "from_output": 0,
+        "to": "grow_restore_prim_name",
+        "to_input": 0
+      },
+      {
+        "from": "unpack1",
+        "from_output": 0,
+        "to": "grow_capped_source_names",
+        "to_input": 0
+      },
+      {
+        "from": "grow_capped_source_names",
+        "from_output": 0,
+        "to": "grow_capped_clean_groups",
+        "to_input": 0
+      },
+      {
+        "from": "open_direct_hide_unreached",
+        "from_output": 0,
+        "to": "grow_open_source_names",
+        "to_input": 0
+      },
+      {
+        "from": "grow_open_source_names",
+        "from_output": 0,
+        "to": "grow_open_clean_groups",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_GROWTH_CAPPED",
+        "from_output": 0,
+        "to": "output0",
+        "to_input": 0
+      },
+      {
+        "from": "rect_contact_hinges",
+        "from_output": 0,
+        "to": "growth_cost_range",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_GROWTH_OPEN",
+        "from_output": 0,
+        "to": "output_open",
+        "to_input": 0
+      },
+      {
+        "from": "null6",
+        "from_output": 0,
+        "to": "output_fracture",
+        "to_input": 0
+      },
+      {
+        "from": "growth_cost_range",
+        "from_output": 0,
+        "to": "growth_speed_integral",
+        "to_input": 0
+      },
+      {
+        "from": "grow_clean_identity",
+        "from_output": 0,
+        "to": "rect_fracture_surface",
+        "to_input": 0
+      },
+      {
+        "from": "rect_cutting_planes",
+        "from_output": 0,
+        "to": "rect_fracture_surface",
+        "to_input": 1
+      },
+      {
+        "from": "GROW_INPUT",
+        "from_output": 0,
+        "to": "source_name_optional",
+        "to_input": 0
+      },
+      {
+        "from": "grow_clean_identity",
+        "from_output": 0,
+        "to": "input_validation",
+        "to_input": 0
+      },
+      {
+        "from": "rect_fracture",
+        "from_output": 0,
+        "to": "input_validation",
+        "to_input": 1
+      },
+      {
+        "from": "rect_fracture",
+        "from_output": 0,
+        "to": "fracture_geometry_select",
+        "to_input": 0
+      },
+      {
+        "from": "cap_planes_end",
+        "from_output": 0,
+        "to": "fracture_geometry_select",
+        "to_input": 1
+      },
+      {
+        "from": "rect_fracture",
+        "from_output": 0,
+        "to": "fracture_graph_select",
+        "to_input": 0
+      },
+      {
+        "from": "rect_fracture_surface",
+        "from_output": 0,
+        "to": "fracture_graph_select",
+        "to_input": 1
+      },
+      {
+        "from": "null6",
+        "from_output": 0,
+        "to": "open_static_remove_caps",
+        "to_input": 0
+      },
+      {
+        "from": "grow_animate",
+        "from_output": 0,
+        "to": "growth_transform_points",
+        "to_input": 0
+      },
+      {
+        "from": "open_stable_point_id",
+        "from_output": 0,
+        "to": "open_direct_transform",
+        "to_input": 0
+      },
+      {
+        "from": "growth_transform_points",
+        "from_output": 0,
+        "to": "open_direct_transform",
+        "to_input": 1
+      },
+      {
+        "from": "grow_pack",
+        "from_output": 0,
+        "to": "open_direct_transform",
+        "to_input": 2
+      },
+      {
+        "from": "open_surface_velocity",
+        "from_output": 0,
+        "to": "open_direct_growth_to_faces",
+        "to_input": 0
+      },
+      {
+        "from": "open_direct_growth_to_faces",
+        "from_output": 0,
+        "to": "open_direct_hide_unreached",
+        "to_input": 0
+      },
+      {
+        "from": "open_static_remove_caps",
+        "from_output": 0,
+        "to": "open_static_remove_unused_points",
+        "to_input": 0
+      },
+      {
+        "from": "rect_fracture_surface",
+        "from_output": 0,
+        "to": "cap_planes_begin",
+        "to_input": 0
+      },
+      {
+        "from": "cap_planes_begin",
+        "from_output": 0,
+        "to": "cap_select_plane_edges",
+        "to_input": 0
+      },
+      {
+        "from": "cap_planes_metadata",
+        "from_output": 0,
+        "to": "cap_select_plane_edges",
+        "to_input": 1
+      },
+      {
+        "from": "rect_cutting_planes",
+        "from_output": 0,
+        "to": "cap_select_plane_edges",
+        "to_input": 2
+      },
+      {
+        "from": "GROW_INPUT",
+        "from_output": 0,
+        "to": "cap_select_plane_edges",
+        "to_input": 3
+      },
+      {
+        "from": "cap_select_plane_edges",
+        "from_output": 0,
+        "to": "cap_one_cut_plane",
+        "to_input": 0
+      },
+      {
+        "from": "cap_one_cut_plane",
+        "from_output": 0,
+        "to": "cap_planes_end",
+        "to_input": 0
+      },
+      {
+        "from": "grow_capped_clean_groups",
+        "from_output": 0,
+        "to": "capped_output_normals",
+        "to_input": 0
+      },
+      {
+        "from": "centroids_active_with_velocity",
+        "from_output": 0,
+        "to": "OUT_ACTIVE_CENTROIDS",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_ACTIVE_CENTROIDS",
+        "from_output": 0,
+        "to": "output_active_centroids",
+        "to_input": 0
+      },
+      {
+        "from": "grow_animate",
+        "from_output": 0,
+        "to": "centroid_stable_piece_names",
+        "to_input": 0
+      },
+      {
+        "from": "centroid_stable_piece_names",
+        "from_output": 0,
+        "to": "centroids_all_for_velocity",
+        "to_input": 0
+      },
+      {
+        "from": "centroids_all_for_velocity",
+        "from_output": 0,
+        "to": "centroid_velocity",
+        "to_input": 0
+      },
+      {
+        "from": "centroid_velocity",
+        "from_output": 0,
+        "to": "centroids_active_with_velocity",
+        "to_input": 0
+      },
+      {
+        "from": "OUT_Mask",
+        "from_output": 0,
+        "to": "MASK_INPUT",
+        "to_input": 0
+      },
+      {
+        "from": "open_static_remove_unused_points",
+        "from_output": 0,
+        "to": "open_stable_point_id",
+        "to_input": 0
+      },
+      {
+        "from": "open_direct_transform",
+        "from_output": 0,
+        "to": "open_surface_velocity",
+        "to_input": 0
+      }
+    ],
+    "display_node": "output_open",
+    "render_node": "output_open",
+    "ascii_flow": "rect_plane_x -> rect_cuts_x -> rect_cutting_planes -> cap_select_plane_edges -> cap_one_cut_plane -> cap_planes_end -> fracture_geometry_select -> null6 -> open_static_remove_caps -> open_static_remove_unused_points -> open_stable_point_id -> open_direct_transform -> open_surface_velocity -> open_direct_growth_to_faces -> open_direct_hide_unreached -> grow_open_source_names -> grow_open_clean_groups -> OUT_GROWTH_OPEN -> output_open [D] [R]\nrect_plane_y -> rect_cuts_y\nrect_plane_z -> rect_cuts_z\nGROW_INPUT -> source_name_optional -> grow_clean_identity -> input_validation\ncap_planes_metadata\nMASK_INPUT -> grow_animate -> centroid_stable_piece_names -> centroids_all_for_velocity -> centroid_velocity -> centroids_active_with_velocity -> OUT_ACTIVE_CENTROIDS -> output_active_centroids\ngrow_pack -> rect_contact_hinges -> growth_cost_range -> growth_speed_integral\nOUT_GROWTH_TEST -> unpack1 -> grow_capped_source_names -> grow_capped_clean_groups -> capped_output_normals -> OUT_GROWTH_CAPPED -> output0\ngrow_seed -> grow_shortest_paths -> OUT_GROWTH_GRAPH\ngrow_hide_unreached -> grow_restore_prim_name\nrect_fracture -> fracture_graph_select -> rect_graph_components\noutput_fracture\nrect_fracture_surface -> cap_planes_begin\ngrowth_transform_points"
+  }
+}

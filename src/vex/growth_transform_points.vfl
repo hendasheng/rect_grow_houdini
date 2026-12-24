@@ -1,0 +1,1 @@
+int pr[]=pointprims(0,@ptnum); matrix3 m=primintrinsic(0,"transform",pr[0]); 3@transform=m; f@growth=prim(0,"growth",pr[0]);f@reveal=prim(0,"reveal",pr[0]);f@pathcost=prim(0,"pathcost",pr[0]);
